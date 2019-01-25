@@ -14,7 +14,7 @@ Es gibt _(n-1)!_ Möglichkeiten, das heißt die Komplexität ist sehr hoch. In d
 
 1. Wie lassen sich die Begriffe im Bezug zum Ameisenalgorithmus beschreiben:  
 * Pheromon  
-Gegeben sei eine Kante (i,j) des Graphen der ?  
+Gegeben sei eine Kante (i,j) des Graphen mit der Länge _dij_  
 Dann ist: _τij(t)_ wie häufig diese Strecke durchlaufen wird. Dieses Kantenattribut heißt **Pheromon** (der Iteration t). Die zugehörige _(nxn)_ Matrix heißt **Pheromonmatrix**.
 * Streckenheuristik  
 Setze ![Streckenheuristik](Grafiken/Streckenheuristik.png), mit _dij_ := Strecke (Zeit) von _i_ nach _j_ dann heißt dieses Kantenattribut _Streckenheuristik_ und die zugehörige _nxn_ Matrix heißt *Matrix der Streckenheuristik*.  
