@@ -31,3 +31,4 @@ Seeeeehr lange Formel!
 6. Wie lautet der Satz von Fiedler ii? Wie das Korollar?  
 Die Anzahl an zusammenhängenden Komponenten in einem Graph **G** ist identisch zu der Anzahl an Eigenwerten _λi = 0_  
 ![Satz von Fiedler ii](Grafiken/SatzvonFiedlerii.png)
+Korollar: Ein Graph **G** ist genau dann zusammenhängend, falls der zweite Eigenwert > 0
