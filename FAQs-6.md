@@ -11,6 +11,7 @@ Abgleich der gemessenen Position eines Objektes mit der Ortsinformation einer di
 Bei der Wahl von Start (Startstraßensegment) und Ziel (Endstraßensegment)  
 
 * In Pseudocode: Wie lautet ein einfacher Algorithmus für Point-To-Point Matching? (Kap. 4/76)  
+Version 1
 ```MATLAB
 idx = p2pMatching(L,x,y)
 d_min = inf;
@@ -23,6 +24,21 @@ for i = 1 : length(L)
 	end
 end
 return idx % idx ist index in L-Vektor
+end
+```
+Version 2  
+```MATLAB
+idx = p2p_matching(shapefile)
+d_min = inf;
+for i = 1 : length(shapefile)
+	for j = 1 : length(shapefile)
+		d = sqrt( (shapefile(i).x(j) - x)^2 + (shapefile(i).y(j) - y)^2 );
+		if d < d_min
+			idx = i;
+			d_min = d;
+		end
+	end
+end
 end
 ```
 * Wie lauten die Schritte des korrelationsbasierten CurveToCurve Matchings? (Kap. 4/83f )   
