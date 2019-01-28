@@ -7,7 +7,7 @@
 * Gerichteter Graph: Richtung der Verbindung wird angegeben (Einbahnstr., Autobahnauffahrt)  
 
 2. Wie lässt sich eine Adjazenzmatrix/Liste definieren?  
-Datenstrukturen zum Abspeichern eines (gewichteten, gerichtetem Graphen). 
+Datenstrukturen zum Abspeichern eines (gewichteten, gerichteten Graphen). 
 
 3. Welche Aufgabe hat eine Adjazenzmatrix und eine Adjazenzliste?  
 
@@ -38,20 +38,15 @@ roads = shaperead('boston_roads.shp');
 N = length(roads);
 %   All Shapefile coordinates in one list L like this = ( start1,start2,....startn,end1,end2,....endn )
 for i = 1 : N
-    x_road = roads(i).X;
-    y_road = roads(i).Y;
-    x_road(isnan(x_road)) = [];
-    y_road(isnan(y_road)) = [];
-    x_t(1,1) = x_road(1,1);
-    x_t(1,2) = x_road(1,(length(x_road)));
-    y_t(1,1) = y_road(1,1);
-    y_t(1,2) = y_road(1,(length(y_road)))  
+    x = roads(i).X;
+    y = roads(i).Y;
+    x(isnan(x)) = [];
+    y(isnan(y)) = [];  
 %   Create L Vector 
-    L(i).x = x_t(1,1); % Start x
-    L(i).y = y_t(1,1); % Start y
-    L(N+i).x = x_t(1,2); % End x
-    L(N+i).y = y_t(1,2); % End y
-    
+    L(i).x = x(1,1); % Start x
+    L(i).y = y(1,1); % Start y
+    L(N+i).x = x(1,end); % End x
+    L(N+i).y = y(1,end); % End y    
 end
 % Create Adjazenzmatrix
 A = zeros(N*2,N*2);
