@@ -13,16 +13,21 @@ Zugriffszeit ist immer maximal _log2 n_, das heisst die Höhe beträgt _log2 n_,
 5. Wie lauten Aufbau und Wirkungsweise eines kd Trees? (Kap. 2/13f)  
     * Was steht in den Knoten?  
     	* Abwechselnd eine x- oder y- Koordinate, die die Punktmenge in 2 disjungte Teilmengen aufteilt.  
-    	* Außerdem enthält er Knoten den Verweis auf den linken oder rechten Teilbaum  
+    	* Außerdem enthält der Knoten den Verweis auf den linken oder rechten Teilbaum  
     * Was steht in den Wurzeln?  
-        	* Entweder eine x- oder eine y- Koordinate, nach der die Punktmenge in 2 disjungt Teilmengen aufgeteilt werden kann ; Verweis auf linken und rechten Teilbaum  
+        Entweder eine x- oder eine y- Koordinate, nach der die Punktmenge in 2 disjungt Teilmengen aufgeteilt werden kann; Verweis auf linken und rechten Teilbaum  
     * Was steht in den Blättern?  
-    Koordinate(x,y) (sowie der Index i der Koordinate im L-Vektor in unserem Fall)  
+        Koordinate(x,y) (sowie der Index i der Koordinate im L-Vektor in unserem Fall)  
 
 6. Wie wird in einem kd tree gesucht? (Kap. 2/13f)  
+**Input**: Punkt Q, Wurzel w  
+    * falls w = Blatt, return w  
+    * sonst entscheide, ob Q im linken oder rechten _child_ von _w_ liegt und rufe `searchInKdTree` mit diesem _child_ als Wurzel wieder auf  
+
+    **Output**: Punkt(e), der/die am Nächsten zu Q liegt/liegen  
 
 7. Was muss geschehen, falls in einem kd-tree mehrere Elemente gelöscht werden?  
-Dann entartet der Baum und muss rebalanciert werden, deswegen ist eignet er sich besser bei statischen Datenmengen  
+Dann entartet der Baum und muss rebalanciert werden, deswegen eignet er sich besser bei statischen Datenmengen  
 8. Inwiefern können Sie einen kd Tree für Ihre NaviApp benötigen?  
 Zum p2pMatching  
 9. In Pseudocode: Wie wird ein kd Tree erstellt?  
@@ -34,6 +39,7 @@ if length(P) == 1
     node.pos = P(1,:);
     node.left = 0;
     node.right = 0;
+    return;
 % Neuer Teilbaum
 else if L mod(2) == 0
     Q = sort(P nach x-Koordinate);
