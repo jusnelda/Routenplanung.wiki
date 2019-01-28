@@ -5,8 +5,10 @@
 * Datenstruktur aus Knoten (z.B. Kreuzungen) und Kanten (hier: Verbindungen zw. Knoten)  
 * Gewichteter Graph: Gewichtung an den Kanten (z.B. Distanz mit Durchnittsgeschwindigkeit)  
 * Gerichteter Graph: Richtung der Verbindung wird angegeben (Einbahnstr., Autobahnauffahrt)  
+
         1. Wie lässt sich eine Adjazenzmatrix/Liste definieren?  
-        Datenstrukturen zum Abspeichern eines (gewichteten, gerichtetem Graphen)
+        Datenstrukturen zum Abspeichern eines (gewichteten, gerichtetem Graphen). 
+
         2. Welche Aufgabe hat eine Adjazenzmatrix und eine Adjazenzliste?  
         **Adjazenzmatrix:** 
         * Datenstruktur zum Speichern eines Graphen _nxn_ Matrix (n = |G|)  
