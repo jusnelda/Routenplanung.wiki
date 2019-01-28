@@ -1,21 +1,19 @@
 # Zur 9. Lehrveranstaltung (die Laplace Matrix und ihre Eigenschaften , 30.11.2018 )  
 1. Wie kann die Laplace Matrix in Ihrer Anwendung sinnvoll eingesetzt werden?  
-    * Check, ob Matrix zusammenhängend  
+    * Check, ob Graph zusammenhängend  
     * Falls Autobahnstück gesperrt: Ist Start- und Zielknoten noch zusammenhängend  
     * Wieviele Autobahnauffahrten gibt es  
 2. Wie wird die Laplacematrix definiert?  
     * Gegeben sei ein Graph (V,E)  
     * deg(V) gibt an, wieviele Kanten von V abgehen  
-    Setze L:= D - A  
-    Wobei **A** die Adjazenzmatrix bezeichnet und **D** wie folgt definiert wird:  
+    Setze L:= D - A   
     
 3. Welche Eigenschaften hat die Laplacematrix?  
-Sei die Laplace Matrix **L** mit ihren Eigenwerten _phi0,...,phi(n-1)_  
-dann gilt: für Vektor _e = (1,...,1)_ gilt _L * e = 0_  
-=> _L * e = 0_ => _L * e = phi * e_ falls _phi = 0_  
-Damit ist **e** ein Eigenvektor zum Eigenwert _phi = 0_ von **L**.  
-Alle Eigentwerte sind positiv.  
-**Anmerkung:** Die o.g. Eigenschaften sind notwendige Bedingungen an eine Laplace Matrix.  
+Sei die Laplace Matrix L mit ihren Eigenwerten λ0 ≤ λ1 ≤ ... ≤ λ(n-1) gegeben.  
+Dann gilt:  
+    * L ist symmetrisch (L = L') mit reellen Eigenwerten  
+    * Für _e_ := (1,...,1) gilt: L _e_ = 0, damit ist _e_ ein Eigenvektor zum Eigenwert λ0 = 0  
+    * Alle Eigenwerte sind positiv oder Null Für alle _i_ gilt: λi ≥ 0; λ0 = 0
 
 4. Wie lautet der Satz von Fiedler i?  
 * Gegeben sei eine beliebige Partition (Teil eines Graphen)  
